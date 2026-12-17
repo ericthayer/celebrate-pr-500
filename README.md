@@ -1,3 +1,25 @@
+# Agrikit PR celebrations
+
+One landing page per milestone. Every page keeps its own URL so past
+celebrations stay deployed and viewable.
+
+| Milestone | URL | HTML entry | Source |
+| --- | --- | --- | --- |
+| 500th PR | `/` | `index.html` | `src/` (`App.tsx`, `components/`) |
+| 1000th PR | `/1000/` | `1000/index.html` | `src/milestones/1000/` |
+
+To add a milestone: create `<n>/index.html`, put its code in
+`src/milestones/<n>/`, and register the entry in `vite.config.ts`. Do not edit
+an existing milestone to do it.
+
+The 1000 page is a scroll-driven journey along the Z axis. Copy and figures
+live in `src/milestones/1000/journey.data.ts`. The camera is a native CSS
+scroll-driven animation with a small JS fallback, and the page renders as a
+flat document under `prefers-reduced-motion` or when the visitor switches 3D
+off.
+
+---
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

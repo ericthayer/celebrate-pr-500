@@ -1,0 +1,54 @@
+/* Decorative depth cues. Children are positioned in the ZJourney world. */
+
+.star,
+.gate {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+.star {
+  width: calc(var(--size) * 1px);
+  height: calc(var(--size) * 1px);
+  margin: calc(var(--size) * -0.5px);
+  border-radius: 50%;
+  background: rgb(0 212 255 / 0.75);
+  transform: translate3d(
+    calc(var(--x) * 1vmax),
+    calc(var(--y) * 1vmax),
+    calc(var(--depth) * -1px)
+  );
+}
+
+.star[data-tone='green'] {
+  background: rgb(0 230 118 / 0.7);
+}
+
+.star[data-tone='gold'] {
+  background: rgb(255 215 0 / 0.8);
+}
+
+/* A gate is a screen-shaped frame the camera flies through. */
+.gate {
+  --rel: calc(var(--cam) - var(--depth));
+  width: 112vw;
+  height: 112svh;
+  margin: -56svh -56vw;
+  border: 2px solid rgb(0 212 255 / 0.5);
+  border-radius: 28px;
+  /* Chamfered HUD corners where corner-shape is supported; rounded elsewhere. */
+  corner-shape: bevel;
+  box-shadow:
+    0 0 40px rgb(0 212 255 / 0.18),
+    inset 0 0 40px rgb(0 212 255 / 0.1);
+  transform: translate3d(0, 0, calc(var(--depth) * -1px));
+  /* Only the nearest gate ahead is visible, so frames never cross the text. */
+  opacity: clamp(0, calc(0.9 + var(--rel) / (1.6 * var(--gap))), 0.9);
+}
+
+.gate[data-tone='gold'] {
+  border-color: rgb(255 215 0 / 0.6);
+  box-shadow:
+    0 0 48px rgb(255 215 0 / 0.22),
+    inset 0 0 48px rgb(255 215 0 / 0.12);
+}

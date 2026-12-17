@@ -1,0 +1,158 @@
+.nav {
+  position: fixed;
+  top: 50%;
+  right: 0.75rem;
+  z-index: 100;
+  translate: 0 -50%;
+}
+
+.list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Rail behind the dots. Its fill tracks scroll with no JavaScript. */
+.rail {
+  position: absolute;
+  top: 1rem;
+  right: calc(0.75rem + 4px);
+  bottom: 1rem;
+  width: 2px;
+  background: rgb(0 212 255 / 0.14);
+  pointer-events: none;
+}
+
+.rail::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#00d4ff, #00e676 70%, #ffd700);
+  transform-origin: top;
+  scale: 1 0;
+  content: '';
+}
+
+@keyframes fill {
+  to {
+    scale: 1 1;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .rail::after {
+    animation: fill linear both;
+    animation-timeline: --journey;
+    animation-range: contain 0% contain 100%;
+  }
+}
+
+.item {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.button {
+  position: relative;
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 2rem;
+  min-height: 2rem;
+  padding: 0 0.75rem 0 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #7fa7c9;
+  font: 600 0.72rem / 1 ui-monospace, 'Roboto Mono', monospace;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.button::after {
+  width: 10px;
+  height: 10px;
+  border: 2px solid currentcolor;
+  border-radius: 50%;
+  background: #050b14;
+  content: '';
+}
+
+.button:hover {
+  color: #e2e8f0;
+}
+
+.button:focus-visible {
+  outline: 2px solid #00d4ff;
+  outline-offset: 2px;
+}
+
+.button[aria-current='step'] {
+  color: #00d4ff;
+}
+
+.button[aria-current='step']::after {
+  background: currentcolor;
+  box-shadow: 0 0 12px rgb(0 212 255 / 0.7);
+}
+
+/* Travel direction readout, driven by a scroll-state container query. */
+.direction {
+  display: none;
+  margin: 0.5rem 0.4rem 0 0;
+  color: #7fa7c9;
+  font: 600 0.65rem / 1 ui-monospace, 'Roboto Mono', monospace;
+  letter-spacing: 0.1em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+@supports (container-type: scroll-state) {
+  .direction {
+    display: block;
+  }
+
+  .direction::after {
+    content: '\2193  in';
+  }
+
+  @container scroll-state(scrolled: top) {
+    .direction::after {
+      color: #ffd700;
+      content: '\2191  out';
+    }
+  }
+}
+
+.nav[data-depth='off'] .direction {
+  display: none;
+}
+
+/* Narrow screens: dots only, to keep the content column clear. */
+@media (max-width: 40rem) {
+  .nav {
+    right: 0.125rem;
+  }
+
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .button {
+    padding-inline: 0.5rem 0.75rem;
+  }
+
+  .direction {
+    display: none;
+  }
+}
