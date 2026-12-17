@@ -1,0 +1,16 @@
+/*
+ * Fluid type scale for the 1000 page. One root size that grows with the
+ * screen, with no breakpoints: everything on the page is sized in rem (or in
+ * container units of a rem-sized container), so it all scales together.
+ *
+ *   phone (vmin ≈ 390px)        16px, the browser default
+ *   laptop (vmin ≈ 900px)       ~17.7px
+ *   1080p display / TV          ~20.9px
+ *   4K at 1x (vmin 2160px)      ~39.8px
+ *
+ * There is no upper cap, so any screen gets the same proportions. The
+ * visitor's own font-size setting is the floor.
+ */
+:root {
+  font-size: max(100%, 0.125rem + 1.75vmin);
+}

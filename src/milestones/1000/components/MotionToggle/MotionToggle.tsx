@@ -23,8 +23,10 @@ export default function MotionToggle({ depthEnabled, onToggle }: MotionTogglePro
         size="small"
         sx={{
           position: 'fixed',
-          top: 16,
-          right: 16,
+          top: '1rem',
+          right: '1rem',
+          p: '0.3rem',
+          '& .MuiSvgIcon-root': { fontSize: '1.25rem' },
           zIndex: 100,
           color: depthEnabled ? 'primary.main' : 'text.secondary',
           bgcolor: 'rgba(13,26,43,0.8)',

@@ -42,8 +42,8 @@ function BrandLink(): ReactElement {
       aria-label="CoBank Design System (opens in a new tab)"
       sx={{
         position: 'fixed',
-        top: 12,
-        left: 16,
+        top: '0.75rem',
+        left: '1rem',
         zIndex: 100,
         display: 'flex',
         p: 0.75,
@@ -54,7 +54,14 @@ function BrandLink(): ReactElement {
         '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 2 },
       }}
     >
-      <Box component="img" src="/icon-cobank.svg" alt="" width={32} height={33} sx={{ display: 'block' }} />
+      <Box
+        component="img"
+        src="/icon-cobank.svg"
+        alt=""
+        width={32}
+        height={33}
+        sx={{ display: 'block', width: '2rem', height: 'auto' }}
+      />
     </Box>
   );
 }

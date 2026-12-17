@@ -41,6 +41,10 @@ const eyebrowSx = {
   fontWeight: 500,
   letterSpacing: '0.08em',
   fontSize: '0.7rem',
+  // Chip height is fixed in px by MUI; let it follow the fluid type.
+  height: 'auto',
+  py: '0.35em',
+  '& .MuiChip-label': { px: '0.9em' },
 } satisfies SxProps<Theme>;
 
 const bodySx = {
@@ -176,7 +180,7 @@ function Finale({ station, headingId }: { station: FinaleStation; headingId: str
         </Box>
       ) : null}
 
-      <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 2, mt: 'min(2rem, 4cqb)' }}>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '1rem', mt: 'min(2rem, 4cqb)' }}>
         <Button
           variant="contained"
           color="primary"
@@ -184,8 +188,8 @@ function Finale({ station, headingId }: { station: FinaleStation; headingId: str
           startIcon={<GitHubIcon />}
           {...linkProps(station.primary)}
           sx={{
-            px: 4,
-            py: 1.5,
+            px: '2em',
+            py: '0.75em',
             fontSize: '0.9rem',
             color: '#050b14',
             background: (theme: Theme): string =>
@@ -201,7 +205,7 @@ function Finale({ station, headingId }: { station: FinaleStation; headingId: str
           size="large"
           startIcon={<CelebrationIcon />}
           {...linkProps(station.secondary)}
-          sx={{ px: 4, py: 1.5, fontSize: '0.9rem', borderColor: 'rgba(0,212,255,0.4)' }}
+          sx={{ px: '2em', py: '0.75em', fontSize: '0.9rem', borderColor: 'rgba(0,212,255,0.4)' }}
         >
           {station.secondary.label}
         </Button>
