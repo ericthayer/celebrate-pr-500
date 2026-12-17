@@ -107,6 +107,7 @@ export default function JourneyPage(): ReactElement {
     <WarpField
       cameraRef={rootRef}
       depth={(STATIONS.length - 1) * STATION_GAP}
+      stationGap={STATION_GAP}
       accentFrom={(STATIONS.length - 2) * STATION_GAP + STATION_GAP / 2}
       warp={!reducedMotion}
     />

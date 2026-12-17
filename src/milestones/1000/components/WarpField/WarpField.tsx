@@ -15,6 +15,8 @@ export interface WarpFieldProps {
   /** Streak stars with camera speed. Off: still stars that only move with the camera. */
   readonly warp: boolean;
   readonly starCount?: number;
+  /** Distance between stations along Z, in px. */
+  readonly stationGap: number;
   /** Distance between tunnel rings along Z, in px. */
   readonly ringSpacing?: number;
   /** Depth from which tunnel rings turn gold. */
@@ -44,6 +46,7 @@ export default function WarpField({
   perspective = 900,
   warp,
   starCount = 420,
+  stationGap,
   ringSpacing = 170,
   accentFrom = Number.POSITIVE_INFINITY,
 }: WarpFieldProps): ReactElement {
@@ -74,7 +77,7 @@ export default function WarpField({
 
     const draw = (cam: number): void => {
       context.clearRect(0, 0, view.width, view.height);
-      drawTunnel(context, view, cam, { spacing: ringSpacing, accentFrom });
+      drawTunnel(context, view, cam, { stationGap, spacing: ringSpacing, accentFrom });
       const speed = Math.min(Math.abs(velocity) / FULL_WARP_SPEED, 1);
       // Trail points back along the direction of travel.
       const trail = warp ? Math.sign(velocity) * speed * MAX_TRAIL : 0;
@@ -148,7 +151,7 @@ export default function WarpField({
       window.removeEventListener('resize', onResize);
       if (frame !== 0) cancelAnimationFrame(frame);
     };
-  }, [cameraRef, depth, perspective, warp, starCount, ringSpacing, accentFrom]);
+  }, [cameraRef, depth, perspective, warp, starCount, stationGap, ringSpacing, accentFrom]);
 
   return (
 <canvas ref={canvasRef} className={styles.canvas} />

@@ -3,6 +3,8 @@ import { project } from './warp';
 import type { Projection } from './warp';
 
 export interface TunnelOptions {
+  /** Distance between stations along Z, in px. The tunnel hides at each one. */
+  readonly stationGap: number;
   /** Distance between rings along Z, in px. */
   readonly spacing: number;
   /** Rings at or beyond this depth turn gold (the approach to the finale). */
@@ -25,7 +27,8 @@ export function smoothstep(edge0: number, edge1: number, value: number): number 
 }
 
 /**
- * Draws a corridor of screen-shaped rings and corner rails around the camera.
+ * Draws a corridor of screen-shaped rings and corner rails around the camera,
+ * only while travelling between stations.
  * Rings fade out while they are still larger than the station text, so the
  * tunnel frames the content and never crosses it.
  */
@@ -33,8 +36,15 @@ export function drawTunnel(
   context: CanvasRenderingContext2D,
   view: Projection,
   cam: number,
-  { spacing, accentFrom }: TunnelOptions,
+  { stationGap, spacing, accentFrom }: TunnelOptions,
 ): void {
+  // Transition only: 0 at every station (and at the start), full mid-flight.
+  const transit = Math.abs(Math.sin((Math.PI * cam) / stationGap));
+  const presence = smoothstep(0.08, 0.6, transit);
+  if (presence <= 0.01) return;
+  context.save();
+  context.globalAlpha = presence;
+
   const halfWidth = view.width * RING_EXTENT;
   const halfHeight = view.height * RING_EXTENT;
   // Visible depth window: from just past the eye to where rings have faded.
@@ -88,4 +98,5 @@ export function drawTunnel(
     context.lineWidth = Math.min(3, 1.2 * scale);
     context.stroke();
   }
+  context.restore();
 }
