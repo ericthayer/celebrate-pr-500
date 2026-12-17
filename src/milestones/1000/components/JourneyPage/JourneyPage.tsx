@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import type { ReactElement } from 'react';
 import Box from '@mui/material/Box';
-import TunnelRings from '../TunnelRings/TunnelRings';
 import WarpField from '../WarpField/WarpField';
 import JourneyNav from '../JourneyNav/JourneyNav';
 import type { JourneyNavItem } from '../JourneyNav/JourneyNav';
@@ -103,16 +102,12 @@ export default function JourneyPage(): ReactElement {
     [scrollToIndex],
   );
 
-  const decor = useMemo(
-    (): ReactElement => <TunnelRings count={STATIONS.length} gap={STATION_GAP} />,
-    [],
-  );
-
   // The warp canvas only mounts with the 3D journey, so flat mode costs nothing.
   const backdrop = depthEnabled ? (
     <WarpField
       cameraRef={rootRef}
       depth={(STATIONS.length - 1) * STATION_GAP}
+      accentFrom={(STATIONS.length - 2) * STATION_GAP + STATION_GAP / 2}
       warp={!reducedMotion}
     />
   ) : null;
@@ -127,7 +122,6 @@ export default function JourneyPage(): ReactElement {
       trackRef={trackRef}
       stationRefs={stationRefs}
       onLayerFocus={handleLayerFocus}
-      decor={decor}
       backdrop={backdrop}
       hud={
         <header>

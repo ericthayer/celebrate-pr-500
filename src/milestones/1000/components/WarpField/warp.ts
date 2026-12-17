@@ -1,4 +1,5 @@
 /** Pure star-field model and projection for WarpField. No DOM access. */
+import { MAGENTA_RGB } from '../../accent';
 
 export interface WarpStar {
   /** World position in px. z is depth into the screen, like ZJourney's --depth. */
@@ -17,7 +18,7 @@ export interface Projection {
 
 export const STAR_COLORS: readonly [string, string, string] = [
   '0 212 255', // cyan
-  '0 230 118', // green
+  MAGENTA_RGB,
   '255 215 0', // gold
 ];
 

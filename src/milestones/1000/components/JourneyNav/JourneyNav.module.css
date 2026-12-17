@@ -30,7 +30,7 @@
 .rail::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(#00d4ff, #00e676 70%, #ffd700);
+  background: linear-gradient(#00d4ff, #ff3dc8 70%, #ffd700);
   transform-origin: top;
   scale: 1 0;
   content: '';

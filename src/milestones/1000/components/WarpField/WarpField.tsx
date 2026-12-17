@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import type { ReactElement, RefObject } from 'react';
 import { STAR_COLORS, createStars, project } from './warp';
 import type { Projection } from './warp';
+import { drawTunnel, smoothstep } from './tunnel';
 import styles from './WarpField.module.css';
 
 export interface WarpFieldProps {
@@ -14,6 +15,10 @@ export interface WarpFieldProps {
   /** Streak stars with camera speed. Off: still stars that only move with the camera. */
   readonly warp: boolean;
   readonly starCount?: number;
+  /** Distance between tunnel rings along Z, in px. */
+  readonly ringSpacing?: number;
+  /** Depth from which tunnel rings turn gold. */
+  readonly accentFrom?: number;
 }
 
 /** Camera speed (px/s) at which streaks reach full length. */
@@ -23,28 +28,13 @@ const MAX_TRAIL = 1100;
 /** How far ahead stars are drawn, in px. */
 const VIEW_DEPTH = 3200;
 
-/** Rail span relative to the camera, in px along Z. */
-const RAIL_NEAR = 700;
-const RAIL_FAR = -1400;
-const RAIL_CORNERS: readonly (readonly [number, number])[] = [
-  [-1, -1],
-  [1, -1],
-  [1, 1],
-  [-1, 1],
-];
-
-function smoothstep(edge0: number, edge1: number, value: number): number {
-  const t = Math.min(Math.max((value - edge0) / (edge1 - edge0), 0), 1);
-  return t * t * (3 - 2 * t);
-}
-
 function readCamera(element: HTMLElement): number {
   const value = Number.parseFloat(getComputedStyle(element).getPropertyValue('--cam'));
   return Number.isFinite(value) ? value : 0;
 }
 
 /**
- * Canvas star field that shares ZJourney's camera. Moving fast stretches each
+ * Canvas light tunnel and star field that share ZJourney's camera. Moving fast stretches each
  * star into a streak along Z, so diving in and pulling back out both warp.
  * Draws only while the camera moves; idle cost is zero.
  */
@@ -54,6 +44,8 @@ export default function WarpField({
   perspective = 900,
   warp,
   starCount = 420,
+  ringSpacing = 170,
+  accentFrom = Number.POSITIVE_INFINITY,
 }: WarpFieldProps): ReactElement {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -80,30 +72,9 @@ export default function WarpField({
       view = { width, height, perspective };
     };
 
-    const drawRails = (): void => {
-      // Light rails along the tunnel's corners, converging on the vanishing
-      // point. They fade out well before the centre, behind the station text.
-      for (const [cx, cy] of RAIL_CORNERS) {
-        const x = cx * view.width * 0.62;
-        const y = cy * view.height * 0.62;
-        const near = project(x, y, RAIL_NEAR, view);
-        const far = project(x, y, RAIL_FAR, view);
-        if (!near || !far) continue;
-        const gradient = context.createLinearGradient(near.sx, near.sy, far.sx, far.sy);
-        gradient.addColorStop(0, 'rgb(0 212 255 / 0.4)');
-        gradient.addColorStop(1, 'rgb(0 212 255 / 0)');
-        context.strokeStyle = gradient;
-        context.lineWidth = 1.5;
-        context.beginPath();
-        context.moveTo(near.sx, near.sy);
-        context.lineTo(far.sx, far.sy);
-        context.stroke();
-      }
-    };
-
     const draw = (cam: number): void => {
       context.clearRect(0, 0, view.width, view.height);
-      drawRails();
+      drawTunnel(context, view, cam, { spacing: ringSpacing, accentFrom });
       const speed = Math.min(Math.abs(velocity) / FULL_WARP_SPEED, 1);
       // Trail points back along the direction of travel.
       const trail = warp ? Math.sign(velocity) * speed * MAX_TRAIL : 0;
@@ -177,7 +148,7 @@ export default function WarpField({
       window.removeEventListener('resize', onResize);
       if (frame !== 0) cancelAnimationFrame(frame);
     };
-  }, [cameraRef, depth, perspective, warp, starCount]);
+  }, [cameraRef, depth, perspective, warp, starCount, ringSpacing, accentFrom]);
 
   return (
 <canvas ref={canvasRef} className={styles.canvas} />

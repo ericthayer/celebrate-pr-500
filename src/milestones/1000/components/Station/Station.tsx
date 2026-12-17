@@ -9,6 +9,7 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import CelebrationIcon from '@mui/icons-material/Celebration';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import KeyboardDoubleArrowDownIcon from '@mui/icons-material/KeyboardDoubleArrowDown';
+import { MAGENTA } from '../../accent';
 import type { FinaleStation, Station as StationData, StationLink } from '../../journey.data';
 
 export interface StationProps {
@@ -95,7 +96,7 @@ function Finale({ station, headingId }: { station: FinaleStation; headingId: str
             letterSpacing: '-0.04em',
             fontVariantNumeric: 'tabular-nums',
             backgroundImage: (theme: Theme): string =>
-              `linear-gradient(135deg, ${theme.palette.primary.light} 0%, ${theme.palette.primary.main} 35%, ${theme.palette.success.main} 65%, ${theme.palette.warning.main} 100%)`,
+              `linear-gradient(135deg, ${theme.palette.primary.light} 0%, ${theme.palette.primary.main} 35%, ${MAGENTA} 65%, ${theme.palette.warning.main} 100%)`,
             filter: 'drop-shadow(0 0 30px rgba(0,212,255,0.4))',
             px: 1,
           }}
@@ -184,7 +185,7 @@ function Finale({ station, headingId }: { station: FinaleStation; headingId: str
             fontSize: '0.9rem',
             color: '#050b14',
             background: (theme: Theme): string =>
-              `linear-gradient(135deg, ${theme.palette.primary.main}, ${theme.palette.success.main})`,
+              `linear-gradient(135deg, ${theme.palette.primary.main}, ${MAGENTA})`,
             boxShadow: '0 0 24px rgba(0,212,255,0.35)',
           }}
         >
@@ -226,7 +227,7 @@ export default function Station({ station, headingId }: StationProps): ReactElem
             letterSpacing: '-0.04em',
             fontVariantNumeric: 'tabular-nums',
             backgroundImage: (theme: Theme): string =>
-              `linear-gradient(135deg, ${theme.palette.primary.light} 0%, ${theme.palette.primary.main} 45%, ${theme.palette.success.main} 100%)`,
+              `linear-gradient(135deg, ${theme.palette.primary.light} 0%, ${theme.palette.primary.main} 45%, ${MAGENTA} 100%)`,
             px: 1,
           }}
         >
