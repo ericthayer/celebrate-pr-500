@@ -3,7 +3,6 @@ import type { ReactElement, RefObject } from 'react';
 import { STAR_COLORS, createStars, project } from './warp';
 import type { Projection } from './warp';
 import { drawTunnel, smoothstep } from './tunnel';
-import { drawSky } from './sky';
 import { createAmbient } from './ambient';
 import styles from './WarpField.module.css';
 
@@ -82,7 +81,6 @@ export default function WarpField({
 
     const draw = (cam: number, now: number = performance.now()): void => {
       context.clearRect(0, 0, view.width, view.height);
-      drawSky(context, view, cam);
       ambient?.draw(context, view, now);
       drawTunnel(context, view, cam, { stationGap, spacing: ringSpacing, accentFrom });
       const speed = Math.min(Math.abs(velocity) / FULL_WARP_SPEED, 1);
