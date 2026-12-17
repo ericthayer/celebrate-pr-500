@@ -4,6 +4,7 @@ import { STAR_COLORS, createStars, project } from './warp';
 import type { Projection } from './warp';
 import { drawTunnel, smoothstep } from './tunnel';
 import { createAmbient } from './ambient';
+import { drawDeepSpace, renderDeepSpace } from './deepspace';
 import styles from './WarpField.module.css';
 
 export interface WarpFieldProps {
@@ -61,6 +62,7 @@ export default function WarpField({
 
     const stars = createStars(starCount, -400, depth + VIEW_DEPTH);
     let view: Projection = { width: 0, height: 0, perspective };
+    let backdrop: HTMLCanvasElement | null = null;
     let frame = 0;
     let lastCam = readCamera(camera);
     let lastTime = performance.now();
@@ -77,10 +79,12 @@ export default function WarpField({
       canvas.height = Math.round(height * ratio);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
       view = { width, height, perspective };
+      backdrop = renderDeepSpace(view, ratio);
     };
 
     const draw = (cam: number, now: number = performance.now()): void => {
       context.clearRect(0, 0, view.width, view.height);
+      if (backdrop) drawDeepSpace(context, view, backdrop, cam);
       ambient?.draw(context, view, now);
       drawTunnel(context, view, cam, { stationGap, spacing: ringSpacing, accentFrom });
       const speed = Math.min(Math.abs(velocity) / FULL_WARP_SPEED, 1);
