@@ -117,6 +117,7 @@ export default function JourneyPage(): ReactElement {
       layers={LAYERS}
       gap={STATION_GAP}
       depthEnabled={depthEnabled}
+      cant={!reducedMotion}
       activeIndex={activeIndex}
       rootRef={rootRef}
       trackRef={trackRef}

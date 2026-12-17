@@ -68,7 +68,7 @@
   border-radius: 999px;
   background: none;
   color: #7fa7c9;
-  font: 600 0.72rem / 1 ui-monospace, 'Roboto Mono', monospace;
+  font: 500 0.68rem / 1 'Unbounded Variable', system-ui, sans-serif;
   letter-spacing: 0.06em;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
@@ -106,7 +106,7 @@
   display: none;
   margin: 0.5rem 0.4rem 0 0;
   color: #7fa7c9;
-  font: 600 0.65rem / 1 ui-monospace, 'Roboto Mono', monospace;
+  font: 500 0.6rem / 1 'Unbounded Variable', system-ui, sans-serif;
   letter-spacing: 0.1em;
   text-align: right;
   text-transform: uppercase;

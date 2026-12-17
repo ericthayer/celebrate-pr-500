@@ -13,6 +13,8 @@ export interface ZJourneyProps {
   /** Distance between layers along Z, in px. */
   readonly gap: number;
   readonly depthEnabled: boolean;
+  /** Roll the camera between stations. Turn off for reduced motion. */
+  readonly cant?: boolean;
   readonly activeIndex: number;
   readonly rootRef: RefObject<HTMLDivElement | null>;
   readonly trackRef: RefObject<HTMLElement | null>;
@@ -37,6 +39,7 @@ export default function ZJourney({
   layers,
   gap,
   depthEnabled,
+  cant = true,
   activeIndex,
   rootRef,
   trackRef,
@@ -53,6 +56,7 @@ export default function ZJourney({
       ref={rootRef}
       className={styles.root}
       data-depth={depthEnabled ? 'on' : 'off'}
+      data-cant={cant ? 'on' : 'off'}
       style={rootVars}
     >
       {hud}

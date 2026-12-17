@@ -33,6 +33,12 @@
   --cam: 0;
   --cam-end: calc((var(--count) - 1) * var(--gap));
   --perspective: 900;
+  /*
+   * Camera roll ("cant"). sin() is zero at every station, so the view is level
+   * whenever the camera rests, and leans the other way on each segment.
+   */
+  --cant: 5deg;
+  --roll: calc(sin(var(--cam) / var(--gap) * 180deg) * var(--cant));
   position: relative;
   /* Lets the HUD (a sibling of the track) animate on the same timeline. */
   timeline-scope: --journey;
@@ -75,7 +81,7 @@
 }
 
 .world {
-  transform: translate3d(0, 0, calc(var(--cam) * 1px));
+  transform: rotate(var(--roll)) translate3d(0, 0, calc(var(--cam) * 1px));
   will-change: transform;
 }
 
@@ -87,7 +93,9 @@
 /* 2D layer painted behind the 3D world, e.g. a canvas. */
 .backdrop {
   position: absolute;
-  inset: 0;
+  /* Overscan so the rolled canvas never shows its corners. */
+  inset: -12%;
+  rotate: var(--roll);
 }
 
 .layer {
@@ -147,6 +155,10 @@
 }
 
 /* Flat mode: a plain vertical document, no transforms. */
+.root[data-cant='off'] {
+  --cant: 0deg;
+}
+
 .root[data-depth='off'] .track {
   height: auto;
 }

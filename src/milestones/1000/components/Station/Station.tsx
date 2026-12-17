@@ -10,6 +10,7 @@ import CelebrationIcon from '@mui/icons-material/Celebration';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import KeyboardDoubleArrowDownIcon from '@mui/icons-material/KeyboardDoubleArrowDown';
 import { MAGENTA } from '../../accent';
+import { DISPLAY_FONT } from '../../fonts';
 import type { FinaleStation, Station as StationData, StationLink } from '../../journey.data';
 
 export interface StationProps {
@@ -36,9 +37,10 @@ const eyebrowSx = {
   color: 'primary.main',
   border: '1px solid',
   borderColor: 'rgba(0,212,255,0.3)',
-  fontWeight: 700,
+  fontFamily: DISPLAY_FONT,
+  fontWeight: 500,
   letterSpacing: '0.08em',
-  fontSize: '0.75rem',
+  fontSize: '0.7rem',
 } satisfies SxProps<Theme>;
 
 const bodySx = {
@@ -90,8 +92,9 @@ function Finale({ station, headingId }: { station: FinaleStation; headingId: str
           sx={{
             ...GRADIENT_TEXT,
             display: 'block',
-            fontSize: 'min(clamp(5.5rem, 34cqi, 19rem), 30cqb)',
-            fontWeight: 900,
+            fontSize: 'min(clamp(4rem, 24cqi, 15rem), 26cqb)',
+            fontFamily: DISPLAY_FONT,
+            fontWeight: 800,
             lineHeight: 1.05,
             letterSpacing: '-0.04em',
             fontVariantNumeric: 'tabular-nums',
@@ -107,9 +110,10 @@ function Finale({ station, headingId }: { station: FinaleStation; headingId: str
           component="span"
           sx={{
             display: 'block',
-            fontSize: 'min(clamp(1.4rem, 6cqi, 2.8rem), 8cqb)',
+            fontSize: 'min(clamp(1.1rem, 4.6cqi, 2.2rem), 7cqb)',
             lineHeight: 1.2,
-            fontWeight: 800,
+            fontFamily: DISPLAY_FONT,
+            fontWeight: 600,
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
             color: 'text.primary',
@@ -163,7 +167,7 @@ function Finale({ station, headingId }: { station: FinaleStation; headingId: str
               </Typography>
               <Typography
                 component="dd"
-                sx={{ m: 0, fontWeight: 800, fontSize: '1.3rem', fontVariantNumeric: 'tabular-nums' }}
+                sx={{ m: 0, fontFamily: DISPLAY_FONT, fontWeight: 700, fontSize: '1.3rem', fontVariantNumeric: 'tabular-nums' }}
               >
                 {stat.value}
               </Typography>
@@ -221,8 +225,9 @@ export default function Station({ station, headingId }: StationProps): ReactElem
           aria-hidden="true"
           sx={{
             ...GRADIENT_TEXT,
-            fontSize: 'min(clamp(4.5rem, 24cqi, 12rem), 26cqb)',
-            fontWeight: 900,
+            fontSize: 'min(clamp(3.5rem, 19cqi, 10rem), 23cqb)',
+            fontFamily: DISPLAY_FONT,
+            fontWeight: 800,
             lineHeight: 1.1,
             letterSpacing: '-0.04em',
             fontVariantNumeric: 'tabular-nums',
@@ -243,9 +248,10 @@ export default function Station({ station, headingId }: StationProps): ReactElem
           ...headingFocusSx,
           mt: isIntro ? 'min(1.5rem, 3cqb)' : 0,
           fontSize: isIntro
-            ? 'min(clamp(2.2rem, 9cqi, 4.75rem), 15cqb)'
-            : 'min(clamp(1.5rem, 5.5cqi, 2.6rem), 9cqb)',
-          fontWeight: isIntro ? 900 : 800,
+            ? 'min(clamp(1.8rem, 7cqi, 3.75rem), 13cqb)'
+            : 'min(clamp(1.3rem, 4.6cqi, 2.2rem), 8cqb)',
+          fontFamily: DISPLAY_FONT,
+          fontWeight: isIntro ? 700 : 600,
           lineHeight: 1.05,
           letterSpacing: isIntro ? '-0.03em' : '0.02em',
           textWrap: 'balance',
@@ -287,8 +293,8 @@ export default function Station({ station, headingId }: StationProps): ReactElem
             gap: 1,
             mt: 'min(2.5rem, 5cqb)',
             color: 'text.secondary',
-            fontFamily: 'monospace',
-            fontSize: '0.8rem',
+            fontSize: '0.85rem',
+            letterSpacing: '0.04em',
           }}
         >
           <KeyboardDoubleArrowDownIcon fontSize="small" aria-hidden="true" />
