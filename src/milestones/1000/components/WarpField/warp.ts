@@ -69,3 +69,13 @@ export function project(
   const scale = perspective / distance;
   return { sx: width / 2 + x * scale, sy: height / 2 + y * scale, scale };
 }
+
+/**
+ * The canvas overscans the viewport (see ZJourney's .backdrop inset) so the
+ * camera roll never shows its corners. Maps a 0..1 share of the visible
+ * screen to a 0..1 share of the canvas.
+ */
+const OVERSCAN = 0.12 / 1.24;
+export function onScreen(share: number): number {
+  return OVERSCAN + share * (1 - 2 * OVERSCAN);
+}

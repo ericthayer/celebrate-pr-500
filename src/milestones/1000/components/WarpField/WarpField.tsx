@@ -3,6 +3,8 @@ import type { ReactElement, RefObject } from 'react';
 import { STAR_COLORS, createStars, project } from './warp';
 import type { Projection } from './warp';
 import { drawTunnel, smoothstep } from './tunnel';
+import { drawSky } from './sky';
+import { createAmbient } from './ambient';
 import styles from './WarpField.module.css';
 
 export interface WarpFieldProps {
@@ -38,7 +40,7 @@ function readCamera(element: HTMLElement): number {
 /**
  * Canvas light tunnel and star field that share ZJourney's camera. Moving fast stretches each
  * star into a streak along Z, so diving in and pulling back out both warp.
- * Draws only while the camera moves; idle cost is zero.
+ * Without ambient sky life it draws only while the camera moves.
  */
 export default function WarpField({
   cameraRef,
@@ -65,6 +67,9 @@ export default function WarpField({
     let lastTime = performance.now();
     let velocity = 0;
     let idleFrames = 0;
+    // Self-moving sky life only runs when motion is allowed; turning the 3D
+    // journey off unmounts this canvas, which is the pause control.
+    const ambient = warp ? createAmbient(lastTime) : null;
 
     const resize = (): void => {
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -75,8 +80,10 @@ export default function WarpField({
       view = { width, height, perspective };
     };
 
-    const draw = (cam: number): void => {
+    const draw = (cam: number, now: number = performance.now()): void => {
       context.clearRect(0, 0, view.width, view.height);
+      drawSky(context, view, cam);
+      ambient?.draw(context, view, now);
       drawTunnel(context, view, cam, { stationGap, spacing: ringSpacing, accentFrom });
       const speed = Math.min(Math.abs(velocity) / FULL_WARP_SPEED, 1);
       // Trail points back along the direction of travel.
@@ -116,12 +123,12 @@ export default function WarpField({
       velocity += (instant - velocity) * (instant === 0 ? 0.2 : 0.35);
       lastCam = cam;
       lastTime = now;
-      draw(cam);
+      draw(cam, now);
 
       idleFrames = Math.abs(velocity) < 20 && instant === 0 ? idleFrames + 1 : 0;
-      if (idleFrames > 8) {
+      if (idleFrames > 8 && !ambient) {
         velocity = 0;
-        draw(cam);
+        draw(cam, now);
         frame = 0;
         return;
       }
@@ -143,6 +150,7 @@ export default function WarpField({
 
     resize();
     draw(lastCam);
+    if (ambient) wake();
     window.addEventListener('scroll', wake, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
 
