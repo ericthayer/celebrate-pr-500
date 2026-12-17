@@ -21,6 +21,8 @@ export interface ZJourneyProps {
   readonly onLayerFocus: (index: number) => void;
   /** Decorative 3D content. Hidden from assistive tech and in flat mode. */
   readonly decor?: ReactNode;
+  /** Decorative 2D content behind the world (e.g. a canvas). Hidden in flat mode. */
+  readonly backdrop?: ReactNode;
   /** Fixed controls. Rendered inside the timeline scope, outside `<main>`. */
   readonly hud?: ReactNode;
 }
@@ -41,6 +43,7 @@ export default function ZJourney({
   stationRefs,
   onLayerFocus,
   decor,
+  backdrop,
   hud,
 }: ZJourneyProps): ReactElement {
   const rootVars: CustomProperties = { '--count': layers.length, '--gap': gap };
@@ -55,6 +58,11 @@ export default function ZJourney({
       {hud}
       <main ref={trackRef} className={styles.track}>
         <div className={styles.viewport}>
+          {backdrop ? (
+            <div className={styles.backdrop} aria-hidden="true">
+              {backdrop}
+            </div>
+          ) : null}
           <div className={styles.world}>
             {decor ? (
               <div className={styles.decor} aria-hidden="true">

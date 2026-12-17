@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import type { ReactElement } from 'react';
 import Box from '@mui/material/Box';
-import DepthField from '../DepthField/DepthField';
+import TunnelRings from '../TunnelRings/TunnelRings';
+import WarpField from '../WarpField/WarpField';
 import JourneyNav from '../JourneyNav/JourneyNav';
 import type { JourneyNavItem } from '../JourneyNav/JourneyNav';
 import MotionToggle from '../MotionToggle/MotionToggle';
@@ -103,9 +104,18 @@ export default function JourneyPage(): ReactElement {
   );
 
   const decor = useMemo(
-    (): ReactElement => <DepthField count={STATIONS.length} gap={STATION_GAP} />,
+    (): ReactElement => <TunnelRings count={STATIONS.length} gap={STATION_GAP} />,
     [],
   );
+
+  // The warp canvas only mounts with the 3D journey, so flat mode costs nothing.
+  const backdrop = depthEnabled ? (
+    <WarpField
+      cameraRef={rootRef}
+      depth={(STATIONS.length - 1) * STATION_GAP}
+      warp={!reducedMotion}
+    />
+  ) : null;
 
   return (
     <ZJourney
@@ -118,6 +128,7 @@ export default function JourneyPage(): ReactElement {
       stationRefs={stationRefs}
       onLayerFocus={handleLayerFocus}
       decor={decor}
+      backdrop={backdrop}
       hud={
         <header>
           <BrandLink />

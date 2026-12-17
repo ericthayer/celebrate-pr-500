@@ -79,8 +79,15 @@
   will-change: transform;
 }
 
-.decor {
+.decor,
+.backdrop {
   pointer-events: none;
+}
+
+/* 2D layer painted behind the 3D world, e.g. a canvas. */
+.backdrop {
+  position: absolute;
+  inset: 0;
 }
 
 .layer {
@@ -90,7 +97,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  padding: 4.5rem 2.25rem;
+  padding: clamp(0.75rem, 8svh, 4.5rem) 2.25rem;
   transform: translate3d(0, 0, calc(var(--depth) * -1px));
   /* Invisible while the previous station is in focus, fades in on approach,
      fades out before reaching the eye. */
@@ -109,9 +116,14 @@
   pointer-events: auto;
 }
 
+/* Size container: station type scales against both the width and the height
+   of the layer, so content always fits short (landscape phone) viewports. */
 .content {
+  display: grid;
+  place-items: center;
   width: min(100%, 50rem);
-  container-type: inline-size;
+  height: 100%;
+  container-type: size;
 }
 
 /* Scroll-snap rests the camera on a station. Proximity keeps free scrolling. */
@@ -161,11 +173,17 @@
   scroll-margin-top: 0;
 }
 
+.root[data-depth='off'] .content {
+  height: auto;
+  container-type: inline-size;
+}
+
 .root[data-depth='off'] .layer:first-of-type {
   min-height: 100svh;
 }
 
 .root[data-depth='off'] .decor,
+.root[data-depth='off'] .backdrop,
 .root[data-depth='off'] .snaps {
   display: none;
 }

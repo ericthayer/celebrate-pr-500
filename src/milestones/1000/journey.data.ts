@@ -54,7 +54,7 @@ export const STATIONS: readonly Station[] = [
     navLabel: 'Start',
     eyebrow: REPO_NAME,
     title: 'One thousand pull requests',
-    body: 'Travel inward through the milestones that got us here. Every gate is a merge.',
+    body: 'Travel inward through the milestones that got us here. Every ring is a merge.',
   },
   {
     kind: 'milestone',

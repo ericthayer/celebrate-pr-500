@@ -43,7 +43,7 @@ const eyebrowSx = {
 const bodySx = {
   color: 'text.secondary',
   maxWidth: '34rem',
-  mt: 2,
+  mt: 'min(1rem, 2.5cqb)',
   fontSize: 'clamp(1rem, 2.6cqi, 1.125rem)',
   textWrap: 'pretty',
 } satisfies SxProps<Theme>;
@@ -89,7 +89,7 @@ function Finale({ station, headingId }: { station: FinaleStation; headingId: str
           sx={{
             ...GRADIENT_TEXT,
             display: 'block',
-            fontSize: 'clamp(5.5rem, 34cqi, 19rem)',
+            fontSize: 'min(clamp(5.5rem, 34cqi, 19rem), 30cqb)',
             fontWeight: 900,
             lineHeight: 1.05,
             letterSpacing: '-0.04em',
@@ -106,7 +106,8 @@ function Finale({ station, headingId }: { station: FinaleStation; headingId: str
           component="span"
           sx={{
             display: 'block',
-            fontSize: 'clamp(1.4rem, 6cqi, 2.8rem)',
+            fontSize: 'min(clamp(1.4rem, 6cqi, 2.8rem), 8cqb)',
+            lineHeight: 1.2,
             fontWeight: 800,
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
@@ -170,7 +171,7 @@ function Finale({ station, headingId }: { station: FinaleStation; headingId: str
         </Box>
       ) : null}
 
-      <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 2, mt: 4 }}>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 2, mt: 'min(2rem, 4cqb)' }}>
         <Button
           variant="contained"
           color="primary"
@@ -219,7 +220,7 @@ export default function Station({ station, headingId }: StationProps): ReactElem
           aria-hidden="true"
           sx={{
             ...GRADIENT_TEXT,
-            fontSize: 'clamp(4.5rem, 24cqi, 12rem)',
+            fontSize: 'min(clamp(4.5rem, 24cqi, 12rem), 26cqb)',
             fontWeight: 900,
             lineHeight: 1.1,
             letterSpacing: '-0.04em',
@@ -239,8 +240,10 @@ export default function Station({ station, headingId }: StationProps): ReactElem
         tabIndex={-1}
         sx={{
           ...headingFocusSx,
-          mt: isIntro ? 3 : 0,
-          fontSize: isIntro ? 'clamp(2.2rem, 9cqi, 4.75rem)' : 'clamp(1.5rem, 5.5cqi, 2.6rem)',
+          mt: isIntro ? 'min(1.5rem, 3cqb)' : 0,
+          fontSize: isIntro
+            ? 'min(clamp(2.2rem, 9cqi, 4.75rem), 15cqb)'
+            : 'min(clamp(1.5rem, 5.5cqi, 2.6rem), 9cqb)',
           fontWeight: isIntro ? 900 : 800,
           lineHeight: 1.05,
           letterSpacing: isIntro ? '-0.03em' : '0.02em',
@@ -263,7 +266,7 @@ export default function Station({ station, headingId }: StationProps): ReactElem
             display: 'inline-flex',
             alignItems: 'center',
             gap: 0.75,
-            mt: 3,
+            mt: 'min(1.5rem, 3cqb)',
             py: 0.5,
             fontWeight: 700,
             '&:focus-visible': { outline: '2px solid', outlineOffset: 4, borderRadius: 0.5 },
@@ -281,7 +284,7 @@ export default function Station({ station, headingId }: StationProps): ReactElem
             display: 'inline-flex',
             alignItems: 'center',
             gap: 1,
-            mt: 5,
+            mt: 'min(2.5rem, 5cqb)',
             color: 'text.secondary',
             fontFamily: 'monospace',
             fontSize: '0.8rem',
