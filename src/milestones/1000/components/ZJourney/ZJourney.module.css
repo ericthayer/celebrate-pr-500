@@ -1,0 +1,201 @@
+/*
+ * Z-axis scroll engine.
+ *
+ * Inputs (custom properties on .root):
+ *   --count  number of stations
+ *   --gap    px between stations along Z (unitless)
+ *   --cam    camera position along Z (unitless px)
+ * Each .layer sets --depth (unitless px). A layer is in focus when
+ * --cam equals its --depth.
+ *
+ * --cam is driven by a native scroll-driven animation: the track exposes a
+ * view timeline and the camera keyframes run against it, off the main thread
+ * of React entirely. Browsers without animation-timeline get the same value
+ * written by useZScroll.
+ */
+
+@property --cam {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes camera {
+  from {
+    --cam: 0;
+  }
+  to {
+    --cam: var(--cam-end);
+  }
+}
+
+.root {
+  --cam: 0;
+  --cam-end: calc((var(--count) - 1) * var(--gap));
+  --perspective: 900;
+  /*
+   * Camera roll ("cant"). sin() is zero at every station, so the view is level
+   * whenever the camera rests, and leans the other way on each segment.
+   */
+  --cant: 5deg;
+  --roll: calc(sin(var(--cam) / var(--gap) * 180deg) * var(--cant));
+  position: relative;
+  /* Lets the HUD (a sibling of the track) animate on the same timeline. */
+  timeline-scope: --journey;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 40%, rgb(0 212 255 / 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 70% 75%, rgb(255 215 0 / 0.035) 0%, transparent 55%),
+    #050b14;
+}
+
+.track {
+  position: relative;
+  display: block;
+  height: calc(var(--count) * 100svh);
+  view-timeline: --journey block;
+}
+
+@supports (animation-timeline: scroll()) {
+  .root[data-depth='on'] {
+    animation: camera linear both;
+    animation-timeline: --journey;
+    /* From "track top meets viewport top" to "track bottom meets viewport bottom". */
+    animation-range: contain 0% contain 100%;
+  }
+}
+
+.viewport {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  perspective: calc(var(--perspective) * 1px);
+  perspective-origin: 50% 50%;
+}
+
+.world,
+.decor {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.world {
+  transform: rotate(var(--roll)) translate3d(0, 0, calc(var(--cam) * 1px));
+  will-change: transform;
+}
+
+.decor,
+.backdrop {
+  pointer-events: none;
+}
+
+/* 2D layer painted behind the 3D world, e.g. a canvas. */
+.backdrop {
+  position: absolute;
+  /* Overscan so the rolled canvas never shows its corners. */
+  inset: -12%;
+  rotate: var(--roll);
+}
+
+.layer {
+  /* > 0: the layer has moved past the screen plane toward the viewer. */
+  --rel: calc(var(--cam) - var(--depth));
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.75rem, 8svh, 4.5rem) 2.25rem;
+  transform: translate3d(0, 0, calc(var(--depth) * -1px));
+  /* Invisible while the previous station is in focus, fades in on approach,
+     fades out before reaching the eye. */
+  opacity: clamp(
+    0,
+    min(
+      calc((var(--rel) + 0.9 * var(--gap)) / (0.6 * var(--gap))),
+      calc(1 - var(--rel) / (0.55 * var(--perspective)))
+    ),
+    1
+  );
+  pointer-events: none;
+}
+
+.layer[data-active='true'] {
+  pointer-events: auto;
+}
+
+/* Size container: station type scales against both the width and the height
+   of the layer, so content always fits short (landscape phone) viewports. */
+.content {
+  display: grid;
+  place-items: center;
+  width: min(100%, 50rem);
+  height: 100%;
+  container-type: size;
+}
+
+/* Scroll-snap rests the camera on a station. Proximity keeps free scrolling. */
+.snaps {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.snap {
+  flex: 1;
+  scroll-snap-align: start;
+}
+
+:global(html):has(.root[data-depth='on']) {
+  scroll-snap-type: y proximity;
+  /* Exposes scroll direction to @container scroll-state() queries in the HUD. */
+  container-type: scroll-state;
+}
+
+/* Flat mode: a plain vertical document, no transforms. */
+.root[data-cant='off'] {
+  --cant: 0deg;
+}
+
+.root[data-depth='off'] .track {
+  height: auto;
+}
+
+.root[data-depth='off'] .viewport {
+  position: static;
+  height: auto;
+  overflow: visible;
+  perspective: none;
+}
+
+.root[data-depth='off'] .world {
+  position: static;
+  transform: none;
+  will-change: auto;
+}
+
+.root[data-depth='off'] .layer {
+  position: static;
+  min-height: 70svh;
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+  scroll-margin-top: 0;
+}
+
+.root[data-depth='off'] .content {
+  height: auto;
+  container-type: inline-size;
+}
+
+.root[data-depth='off'] .layer:first-of-type {
+  min-height: 100svh;
+}
+
+.root[data-depth='off'] .decor,
+.root[data-depth='off'] .backdrop,
+.root[data-depth='off'] .snaps {
+  display: none;
+}
