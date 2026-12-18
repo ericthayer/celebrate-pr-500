@@ -49,7 +49,8 @@ const eyebrowSx = {
 
 const bodySx = {
   color: 'text.secondary',
-  maxWidth: '34rem',
+  // Measure in em, so the line breaks stay the same as the type scales.
+  maxWidth: '30em',
   mt: 'min(1rem, 2.5cqb)',
   fontSize: 'clamp(1rem, 2.6cqi, 1.125rem)',
   textWrap: 'pretty',
@@ -258,6 +259,9 @@ export default function Station({ station, headingId }: StationProps): ReactElem
           fontWeight: isIntro ? 700 : 600,
           lineHeight: 1.05,
           letterSpacing: isIntro ? '-0.03em' : '0.02em',
+          // Measure in em: the headline keeps its line breaks at any screen
+          // size instead of stretching to one line on wide screens.
+          maxWidth: isIntro ? '11em' : '16em',
           textWrap: 'balance',
           color: 'text.primary',
         }}
