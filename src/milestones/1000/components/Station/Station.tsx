@@ -41,11 +41,16 @@ const eyebrowSx = {
   fontWeight: 500,
   letterSpacing: '0.08em',
   fontSize: '0.7rem',
+  // Chip height is fixed in px by MUI; let it follow the fluid type.
+  height: 'auto',
+  py: '0.35em',
+  '& .MuiChip-label': { px: '0.9em' },
 } satisfies SxProps<Theme>;
 
 const bodySx = {
   color: 'text.secondary',
-  maxWidth: '34rem',
+  // Measure in em, so the line breaks stay the same as the type scales.
+  maxWidth: '30em',
   mt: 'min(1rem, 2.5cqb)',
   fontSize: 'clamp(1rem, 2.6cqi, 1.125rem)',
   textWrap: 'pretty',
@@ -176,7 +181,7 @@ function Finale({ station, headingId }: { station: FinaleStation; headingId: str
         </Box>
       ) : null}
 
-      <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 2, mt: 'min(2rem, 4cqb)' }}>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '1rem', mt: 'min(2rem, 4cqb)' }}>
         <Button
           variant="contained"
           color="primary"
@@ -184,8 +189,8 @@ function Finale({ station, headingId }: { station: FinaleStation; headingId: str
           startIcon={<GitHubIcon />}
           {...linkProps(station.primary)}
           sx={{
-            px: 4,
-            py: 1.5,
+            px: '2em',
+            py: '0.75em',
             fontSize: '0.9rem',
             color: '#050b14',
             background: (theme: Theme): string =>
@@ -201,7 +206,7 @@ function Finale({ station, headingId }: { station: FinaleStation; headingId: str
           size="large"
           startIcon={<CelebrationIcon />}
           {...linkProps(station.secondary)}
-          sx={{ px: 4, py: 1.5, fontSize: '0.9rem', borderColor: 'rgba(0,212,255,0.4)' }}
+          sx={{ px: '2em', py: '0.75em', fontSize: '0.9rem', borderColor: 'rgba(0,212,255,0.4)' }}
         >
           {station.secondary.label}
         </Button>
@@ -254,6 +259,9 @@ export default function Station({ station, headingId }: StationProps): ReactElem
           fontWeight: isIntro ? 700 : 600,
           lineHeight: 1.05,
           letterSpacing: isIntro ? '-0.03em' : '0.02em',
+          // Measure in em: the headline keeps its line breaks at any screen
+          // size instead of stretching to one line on wide screens.
+          maxWidth: isIntro ? '11em' : '16em',
           textWrap: 'balance',
           color: 'text.primary',
         }}

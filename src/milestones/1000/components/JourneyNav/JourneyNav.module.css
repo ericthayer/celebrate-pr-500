@@ -20,7 +20,7 @@
 .rail {
   position: absolute;
   top: 1rem;
-  right: calc(0.75rem + 4px);
+  right: calc(0.75rem + 0.28rem);
   bottom: 1rem;
   width: 2px;
   background: rgb(0 212 255 / 0.14);
@@ -75,8 +75,8 @@
 }
 
 .button::after {
-  width: 10px;
-  height: 10px;
+  width: 0.625rem;
+  height: 0.625rem;
   border: 2px solid currentcolor;
   border-radius: 50%;
   background: #050b14;
